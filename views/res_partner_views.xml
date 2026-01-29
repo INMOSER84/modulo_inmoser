@@ -20,8 +20,8 @@
                         <group>
                             <group string="Service Contract">
                                 <field name="inmoser_service_contract"/>
-                                <field name="inmoser_contract_number" attrs="{'invisible': [('inmoser_service_contract', '=', False)], 'required': [('inmoser_service_contract', '=', True)]}"/>
-                                <field name="inmoser_contract_expiry" attrs="{'invisible': [('inmoser_service_contract', '=', False)], 'required': [('inmoser_service_contract', '=', True)]}"/>
+                                <field name="inmoser_contract_number" modifiers="{'invisible': [('inmoser_service_contract', '=', False)], 'required': [('inmoser_service_contract', '=', True)]}"/>
+                                <field name="inmoser_contract_expiry" modifiers="{'invisible': [('inmoser_service_contract', '=', False)], 'required': [('inmoser_service_contract', '=', True)]}"/>
                             </group>
                             <group string="Service Preferences">
                                 <field name="inmoser_preferred_assigned_technician_id"/>

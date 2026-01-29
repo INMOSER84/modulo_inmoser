@@ -17,16 +17,16 @@
                         <group>
                             <group string="Technician Information">
                                 <field name="is_technician"/>
-                                <field name="technician_code" attrs="{'invisible': [('is_technician', '=', False)], 'required': [('is_technician', '=', True)]}"/>
-                                <field name="technician_skill_level" attrs="{'invisible': [('is_technician', '=', False)]}"/>
-                                <field name="experience_years" attrs="{'invisible': [('is_technician', '=', False)]}"/>
-                                <field name="service_hourly_rate" attrs="{'invisible': [('is_technician', '=', False)]}"/>
+                                <field name="technician_code" modifiers="{'invisible': [('is_technician', '=', False)], 'required': [('is_technician', '=', True)]}"/>
+                                <field name="technician_skill_level" modifiers="{'invisible': [('is_technician', '=', False)]}"/>
+                                <field name="experience_years" modifiers="{'invisible': [('is_technician', '=', False)]}"/>
+                                <field name="service_hourly_rate" modifiers="{'invisible': [('is_technician', '=', False)]}"/>
                             </group>
                             <group string="Service Statistics">
-                                <field name="average_rating" widget="progressbar" attrs="{'invisible': [('is_technician', '=', False)]}"/>
+                                <field name="average_rating" widget="progressbar" modifiers="{'invisible': [('is_technician', '=', False)]}"/>
                             </group>
                         </group>
-                        <group string="Service Specializations" attrs="{'invisible': [('is_technician', '=', False)]}">
+                        <group string="Service Specializations" modifiers="{'invisible': [('is_technician', '=', False)]}">
                             <field name="service_specialization_ids" nolabel="1" widget="many2many_tags"/>
                         </group>
                     </page>

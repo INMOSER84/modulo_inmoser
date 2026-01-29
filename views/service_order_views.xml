@@ -8,11 +8,11 @@
             <field name="arch" type="xml">
                 <form string="Service Order">
                     <header>
-                        <button name="action_confirm" string="Confirm" type="object" states="draft" class="btn-primary"/>
-                        <button name="action_assign" string="Assign" type="object" states="confirmed" class="btn-primary"/>
-                        <button name="action_start" string="Start" type="object" states="assigned" class="btn-primary"/>
-                        <button name="action_done" string="Done" type="object" states="in_progress" class="btn-primary"/>
-                        <button name="action_cancel" string="Cancel" type="object" states="draft,confirmed,assigned,in_progress"/>
+                        <button name="action_confirm" string="Confirm" type="object" modifiers="{'invisible': [['state', 'not in', [draft]]]}" class="btn-primary"/>
+                        <button name="action_assign" string="Assign" type="object" modifiers="{'invisible': [['state', 'not in', [confirmed]]]}" class="btn-primary"/>
+                        <button name="action_start" string="Start" type="object" modifiers="{'invisible': [['state', 'not in', [assigned]]]}" class="btn-primary"/>
+                        <button name="action_done" string="Done" type="object" modifiers="{'invisible': [['state', 'not in', [in_progress]]]}" class="btn-primary"/>
+                        <button name="action_cancel" string="Cancel" type="object" modifiers="{'invisible': [['state', 'not in', [draft,confirmed,assigned,in_progress]]]}"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,assigned,in_progress,done"/>
                     </header>
                     <sheet>
