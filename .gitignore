@@ -1,9 +1,3 @@
+views_BACKUP_PRE_ODOO18/
 __pycache__/
 *.pyc
-*.pyo
-*.log
-*.swp
-*.bak
-.idea/
-.vscode/
-.odoo/
