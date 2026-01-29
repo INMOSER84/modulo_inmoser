@@ -44,7 +44,7 @@
             <field name="name">inmoser.service.type.tree</field>
             <field name="model">inmoser.service.type</field>
             <field name="arch" type="xml">
-                <tree string="Service Types">
+                <list string="Service Types">
                     <field name="sequence" widget="handle"/>
                     <field name="name"/>
                     <field name="code"/>
@@ -52,7 +52,7 @@
                     <field name="hourly_rate"/>
                     <field name="estimated_duration"/>
                     <field name="requires_parts"/>
-                </tree>
+                </list>
             </field>
         </record>
 
