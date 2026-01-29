@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Equipment Form View -->
+        <record id="view_service_equipment_form" model="ir.ui.view">
+            <field name="name">inmoser.service.equipment.form</field>
+            <field name="model">inmoser.service.equipment</field>
+            <field name="arch" type="xml">
+                <form string="Service Equipment">
+                    <header>
+                        <button name="action_generate_qr" string="Generate QR Code" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_service_orders_equipment)d" type="action" class="oe_stat_button" icon="fa-wrench">
+                                <field name="service_count" widget="statinfo" string="Service Orders"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="serial_number"/>
+                                <field name="model"/>
+                                <field name="manufacturer"/>
+                            </group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="installation_date"/>
+                                <field name="warranty_expiration_date"/>
+                                <field name="location"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Notes">
+                                <field name="notes" placeholder="Additional notes about this equipment..."/>
+                            </page>
+                            <page string="QR Code">
+                                <field name="qr_code" widget="image" class="oe_avatar"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Service Equipment Tree View -->
+        <record id="view_service_equipment_tree" model="ir.ui.view">
+            <field name="name">inmoser.service.equipment.tree</field>
+            <field name="model">inmoser.service.equipment</field>
+            <field name="arch" type="xml">
+                <tree string="Service Equipment">
+                    <field name="name"/>
+                    <field name="serial_number"/>
+                    <field name="partner_id"/>
+                    <field name="model"/>
+                    <field name="manufacturer"/>
+                    <field name="installation_date"/>
+                    <field name="warranty_expiration_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Service Equipment Search View -->
+        <record id="view_service_equipment_search" model="ir.ui.view">
+            <field name="name">inmoser.service.equipment.search</field>
+            <field name="model">inmoser.service.equipment</field>
+            <field name="arch" type="xml">
+                <search string="Search Equipment">
+                    <field name="name"/>
+                    <field name="serial_number"/>
+                    <field name="partner_id"/>
+                    <field name="model"/>
+                    <field name="manufacturer"/>
+                    <filter string="Under Warranty" name="under_warranty" domain="[('warranty_expiration_date', '>=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <filter string="My Equipment" name="my_equipment" domain="[('partner_id', '=', partner_id)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Customer" name="group_customer" context="{'group_by': 'partner_id'}"/>
+                        <filter string="Manufacturer" name="group_manufacturer" context="{'group_by': 'manufacturer'}"/>
+                        <filter string="Model" name="group_model" context="{'group_by': 'model'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Service Equipment Action -->
+        <record id="action_service_equipment" model="ir.actions.act_window">
+            <field name="name">Service Equipment</field>
+            <field name="res_model">inmoser.service.equipment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first equipment!
+                </p>
+                <p>
+                    Equipment are the machines or devices that require maintenance or repair.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

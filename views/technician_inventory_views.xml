@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Technician Inventory Form View -->
+        <record id="view_technician_inventory_form" model="ir.ui.view">
+            <field name="name">inmoser.technician.inventory.form</field>
+            <field name="model">inmoser.technician.inventory</field>
+            <field name="arch" type="xml">
+                <form string="Technician Inventory">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="technician_id"/>
+                                <field name="product_id"/>
+                            </group>
+                            <group>
+                                <field name="quantity"/>
+                                <field name="min_quantity"/>
+                                <field name="last_updated"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Technician Inventory Tree View -->
+        <record id="view_technician_inventory_tree" model="ir.ui.view">
+            <field name="name">inmoser.technician.inventory.tree</field>
+            <field name="model">inmoser.technician.inventory</field>
+            <field name="arch" type="xml">
+                <tree string="Technician Inventory">
+                    <field name="technician_id"/>
+                    <field name="product_id"/>
+                    <field name="quantity"/>
+                    <field name="min_quantity"/>
+                    <field name="last_updated"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Technician Inventory Search View -->
+        <record id="view_technician_inventory_search" model="ir.ui.view">
+            <field name="name">inmoser.technician.inventory.search</field>
+            <field name="model">inmoser.technician.inventory</field>
+            <field name="arch" type="xml">
+                <search string="Search Technician Inventory">
+                    <field name="technician_id"/>
+                    <field name="product_id"/>
+                    <filter string="Low Stock" name="low_stock" domain="[('quantity', '&lt;', 'min_quantity')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Technician" name="group_technician" context="{'group_by': 'technician_id'}"/>
+                        <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

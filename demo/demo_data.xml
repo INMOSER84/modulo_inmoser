@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo Customer -->
+    <record id="demo_customer_1" model="res.partner">
+        <field name="name">ABC Company</field>
+        <field name="is_company">True</field>
+        <field name="customer_rank">1</field>
+        <field name="email">info@abccompany.com</field>
+        <field name="phone">+1 555-123-4567</field>
+        <field name="street">123 Main St</field>
+        <field name="city">New York</field>
+        <field name="state_id" ref="base.state_us_2"/>
+        <field name="zip">10001</field>
+        <field name="country_id" ref="base.us"/>
+        <!-- Campos personalizados sin prefijo x_ -->
+        <field name="inmoser_service_priority">medium</field>
+        <field name="inmoser_service_notes">Regular customer since 2020</field>
+        <field name="inmoser_preferred_service_hours">9:00 AM - 5:00 PM</field>
+    </record>
+
+    <!-- Demo Technician -->
+    <record id="demo_technician_1" model="hr.employee">
+        <field name="name">John Smith</field>
+        <field name="work_email">john.smith@inmoser.com</field>
+        <field name="work_phone">+1 555-987-6543</field>
+        <field name="job_title">Senior Service Technician</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="is_technician">True</field>
+    </record>
+
+    <!-- Demo Service Type -->
+    <record id="demo_service_type_maintenance" model="inmoser.service.type">
+        <field name="name">Preventive Maintenance</field>
+        <field name="code">PM-001</field>
+        <field name="description">Routine preventive maintenance service</field>
+        <field name="base_price">150.0</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Demo Equipment -->
+    <record id="demo_equipment_1" model="inmoser.service.equipment">
+        <field name="name">HVAC System - ABC-123</field>
+        <field name="serial_number">SN-2023-001</field>
+        <field name="model">AC-5000X</field>
+        <field name="manufacturer">CoolTech Inc.</field>
+        <field name="installation_date">2023-01-15</field>
+        <field name="warranty_expiration_date">2025-01-15</field>
+        <field name="partner_id" ref="demo_customer_1"/>
+        <field name="location">Main Building - 2nd Floor</field>
+        <field name="notes">Requires regular maintenance every 6 months</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Demo Service Order -->
+    <record id="demo_service_order_1" model="inmoser.service.order">
+        <field name="name">SO-2023-0001</field>
+        <field name="partner_id" ref="demo_customer_1"/>
+        <field name="equipment_id" ref="demo_equipment_1"/>
+        <field name="service_type_id" ref="demo_service_type_maintenance"/>
+        <field name="priority">high</field>
+        <field name="state">confirmed</field>
+        <field name="reported_fault">AC unit not cooling properly</field>
+        <field name="scheduled_date">2023-10-15 09:00:00</field>
+        <field name="assigned_technician_id" ref="demo_technician_1"/>
+        <field name="duration">3.0</field>
+        <field name="total_amount">250.0</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="service_home_template" name="Service Home">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_text_block pt32 pb32">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <h1 class="text-center">Inmoser Service Management</h1>
+                                <p class="text-center lead">
+                                    Professional equipment maintenance and repair services
+                                </p>
+                                <div class="text-center mt16">
+                                    <a href="/my/service-orders" class="btn btn-primary btn-lg">
+                                        Access Service Portal
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

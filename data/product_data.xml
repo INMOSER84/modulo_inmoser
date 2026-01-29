@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_service_labor" model="product.product">
+            <field name="name">Mano de Obra Servicio</field>
+            <field name="type">service</field>
+            <field name="default_code">SERV-001</field>
+            <field name="list_price">50.00</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="uom_id" ref="uom.product_uom_hour"/>
+            <field name="uom_po_id" ref="uom.product_uom_hour"/>
+            <field name="description">Servicio de mano de obra técnica</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="invoice_policy">order</field>
+        </record>
+
+        <record id="product_power_supply" model="product.product">
+            <field name="name">Fuente de Poder</field>
+            <field name="type">consu</field>
+            <field name="default_code">PSU-001</field>
+            <field name="list_price">45.00</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Fuente de poder para equipos electrónicos</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Res Partner Form View Inherited -->
+        <record id="view_res_partner_form_inherited" model="ir.ui.view">
+            <field name="name">res.partner.form.inherited</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(action_service_orders_partner)d" type="action" class="oe_stat_button" icon="fa-wrench" groups="inmoser_service_order.group_service_user">
+                        <field name="active_service_orders_count" widget="statinfo" string="Active Service Orders"/>
+                    </button>
+                    <button name="%(action_service_equipment_partner)d" type="action" class="oe_stat_button" icon="fa-cogs" groups="inmoser_service_order.group_service_user">
+                        <field name="equipment_count" widget="statinfo" string="Equipment"/>
+                    </button>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Service Information" name="service_information" groups="inmoser_service_order.group_service_user">
+                        <group>
+                            <group string="Service Contract">
+                                <field name="inmoser_service_contract"/>
+                                <field name="inmoser_contract_number" attrs="{'invisible': [('inmoser_service_contract', '=', False)], 'required': [('inmoser_service_contract', '=', True)]}"/>
+                                <field name="inmoser_contract_expiry" attrs="{'invisible': [('inmoser_service_contract', '=', False)], 'required': [('inmoser_service_contract', '=', True)]}"/>
+                            </group>
+                            <group string="Service Preferences">
+                                <field name="inmoser_preferred_assigned_technician_id"/>
+                                <field name="inmoser_service_priority"/>
+                                <field name="inmoser_max_concurrent_orders"/>
+                                <field name="inmoser_customer_code"/>
+                                <field name="inmoser_preferred_service_hours"/>
+                            </group>
+                        </group>
+                        <group string="Service Statistics">
+                            <group>
+                                <field name="last_service_date"/>
+                                <field name="total_service_amount"/>
+                                <field name="is_active_customer"/>
+                            </group>
+                            <group>
+                                <field name="satisfaction_score" widget="progressbar"/>
+                            </group>
+                        </group>
+                        <group string="Service Notes">
+                            <field name="inmoser_service_notes" nolabel="1"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Res Partner Tree View Inherited -->
+        <record id="view_res_partner_tree_inherited" model="ir.ui.view">
+            <field name="name">res.partner.tree.inherited</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='display_name']" position="after">
+                    <field name="inmoser_service_priority" optional="show"/>
+                    <field name="equipment_count" optional="show"/>
+                    <field name="active_service_orders_count" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

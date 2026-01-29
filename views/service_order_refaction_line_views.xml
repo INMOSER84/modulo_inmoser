@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Order Refaction Line Form View -->
+        <record id="view_service_order_refaction_line_form" model="ir.ui.view">
+            <field name="name">inmoser.service.order.refaction.line.form</field>
+            <field name="model">inmoser.service.order.refaction.line</field>
+            <field name="arch" type="xml">
+                <form string="Service Order Refaction Line">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                            </group>
+                            <group>
+                                <field name="quantity"/>
+                                <field name="unit_price"/>
+                                <field name="total_price"/>
+                                <field name="used"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Service Order Refaction Line Tree View -->
+        <record id="view_service_order_refaction_line_tree" model="ir.ui.view">
+            <field name="name">inmoser.service.order.refaction.line.tree</field>
+            <field name="model">inmoser.service.order.refaction.line</field>
+            <field name="arch" type="xml">
+                <tree string="Service Order Refaction Lines" editable="bottom">
+                    <field name="product_id"/>
+                    <field name="description"/>
+                    <field name="quantity"/>
+                    <field name="unit_price"/>
+                    <field name="total_price" sum="Total"/>
+                    <field name="used"/>
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>

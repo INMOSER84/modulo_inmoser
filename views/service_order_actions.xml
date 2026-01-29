@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Orders by Equipment Action -->
+        <record id="action_service_orders_equipment" model="ir.actions.act_window">
+            <field name="name">Service Orders</field>
+            <field name="res_model">inmoser.service.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('equipment_id', '=', active_id)]</field>
+            <field name="context">{'default_equipment_id': active_id}</field>
+        </record>
+        
+        <!-- Service Orders by Partner Action -->
+        <record id="action_service_orders_partner" model="ir.actions.act_window">
+            <field name="name">Service Orders</field>
+            <field name="res_model">inmoser.service.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('partner_id', '=', active_id)]</field>
+            <field name="context">{'default_partner_id': active_id}</field>
+        </record>
+        
+        <!-- Service Orders by Technician Action -->
+        <record id="action_service_orders_technician" model="ir.actions.act_window">
+            <field name="name">Service Orders</field>
+            <field name="res_model">inmoser.service.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('assigned_technician_id', '=', active_id)]</field>
+            <field name="context">{'default_assigned_technician_id': active_id}</field>
+        </record>
+        
+        <!-- Equipment by Partner Action -->
+        <record id="action_service_equipment_partner" model="ir.actions.act_window">
+            <field name="name">Equipment</field>
+            <field name="res_model">inmoser.service.equipment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('partner_id', '=', active_id)]</field>
+            <field name="context">{'default_partner_id': active_id}</field>
+        </record>
+        
+        <!-- Technicians Action -->
+        <record id="action_technicians" model="ir.actions.act_window">
+            <field name="name">Technicians</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('is_technician', '=', True)]</field>
+            <field name="context">{'default_is_technician': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first technician!
+                </p>
+                <p>
+                    Technicians are the employees who perform the service work.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Technician Schedule Action -->
+        <record id="action_technician_schedule" model="ir.actions.act_window">
+            <field name="name">Technician Schedule</field>
+            <field name="res_model">inmoser.technician.schedule</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first schedule entry!
+                </p>
+                <p>
+                    Schedule entries help you manage technician availability.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Technician Inventory Action -->
+        <record id="action_technician_inventory" model="ir.actions.act_window">
+            <field name="name">Technician Inventory</field>
+            <field name="res_model">inmoser.technician.inventory</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first inventory entry!
+                </p>
+                <p>
+                    Technician inventory tracks parts and tools assigned to technicians.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

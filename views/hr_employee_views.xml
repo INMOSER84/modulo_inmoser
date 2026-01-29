@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- HR Employee Form View Inherited -->
+        <record id="view_hr_employee_form_inherited" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherited</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(action_service_orders_technician)d" type="action" class="oe_stat_button" icon="fa-wrench" groups="inmoser_service_order.group_service_user">
+                        <field name="service_count" widget="statinfo" string="Service Orders"/>
+                    </button>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Service Information" name="service_information" groups="inmoser_service_order.group_service_user">
+                        <group>
+                            <group string="Technician Information">
+                                <field name="is_technician"/>
+                                <field name="technician_code" attrs="{'invisible': [('is_technician', '=', False)], 'required': [('is_technician', '=', True)]}"/>
+                                <field name="technician_skill_level" attrs="{'invisible': [('is_technician', '=', False)]}"/>
+                                <field name="experience_years" attrs="{'invisible': [('is_technician', '=', False)]}"/>
+                                <field name="service_hourly_rate" attrs="{'invisible': [('is_technician', '=', False)]}"/>
+                            </group>
+                            <group string="Service Statistics">
+                                <field name="average_rating" widget="progressbar" attrs="{'invisible': [('is_technician', '=', False)]}"/>
+                            </group>
+                        </group>
+                        <group string="Service Specializations" attrs="{'invisible': [('is_technician', '=', False)]}">
+                            <field name="service_specialization_ids" nolabel="1" widget="many2many_tags"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- HR Employee Tree View Inherited -->
+        <record id="view_hr_employee_tree_inherited" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherited</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="is_technician" optional="show"/>
+                    <field name="technician_code" optional="show"/>
+                    <field name="service_count" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

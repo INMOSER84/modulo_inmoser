@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Management Dashboard -->
+        <record id="view_service_management_dashboard" model="ir.ui.view">
+            <field name="name">inmoser.service.management.dashboard</field>
+            <field name="model">inmoser.service.order</field>
+            <field name="arch" type="xml">
+                <dashboard>
+                    <view type="form">
+                        <group>
+                            <group>
+                                <widget name="dashboard_stat" title="Service Orders" value="service_order_count"/>
+                                <widget name="dashboard_stat" title="In Progress" value="in_progress_count"/>
+                            </group>
+                            <group>
+                                <widget name="dashboard_stat" title="Completed Today" value="completed_today_count"/>
+                                <widget name="dashboard_stat" title="Pending Assignment" value="pending_assignment_count"/>
+                            </group>
+                        </group>
+                    </view>
+                    
+                    <view type="graph">
+                        <field name="state"/>
+                        <field name="create_date" interval="month"/>
+                    </view>
+                    
+                    <view type="pivot">
+                        <field name="state" type="row"/>
+                        <field name="service_type_id" type="col"/>
+                        <field name="total_amount" type="measure"/>
+                    </view>
+                </dashboard>
+            </field>
+        </record>
+        
+        <!-- Service Management Dashboard Action -->
+        <record id="action_service_management_dashboard" model="ir.actions.act_window">
+            <field name="name">Service Management Dashboard</field>
+            <field name="res_model">inmoser.service.order</field>
+            <field name="view_mode">dashboard</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Welcome to Service Management!
+                </p>
+                <p>
+                    This dashboard provides an overview of your service operations.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Service Management Menu Item -->
+        <menuitem id="menu_service_management_dashboard" 
+                  name="Dashboard" 
+                  parent="menu_service_root" 
+                  sequence="1" 
+                  action="action_service_management_dashboard"/>
+    </data>
+</odoo>

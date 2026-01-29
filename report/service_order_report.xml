@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="service_order_report"
+            model="inmoser.service.order"
+            string="Service Order Report"
+            report_type="qweb-pdf"
+            name="inmoser_service_order.service_order_report_template"
+            file="inmoser_service_order.service_order_report_template"
+            print_report_name="'Service Order - %s' % (object.name)"
+        />
+    </data>
+</odoo>

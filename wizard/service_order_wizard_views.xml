@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Order Wizard Form View -->
+        <record id="view_service_order_wizard_form" model="ir.ui.view">
+            <field name="name">inmoser.service.order.wizard.form</field>
+            <field name="model">inmoser.service.order.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Assign Service Order">
+                    <group>
+                        <group>
+                            <field name="service_order_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="equipment_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="technician_id"/>
+                            <field name="scheduled_date"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_assign" string="Assign" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Service Order Wizard Action -->
+        <record id="action_service_order_wizard" model="ir.actions.act_window">
+            <field name="name">Assign Service Order</field>
+            <field name="res_model">inmoser.service.order.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_inmoser_service_order"/>
+            <field name="binding_view_types">form</field>
+        </record>
+    </data>
+</odoo>

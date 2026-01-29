@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Portal My Service Orders Template -->
+        <template id="portal_my_service_orders" name="My Service Orders">
+            <t t-call="portal.portal_layout">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+                
+                <div class="o_portal_my_details">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Service Orders</h3>
+                        </div>
+                        <div class="panel-body">
+                            <t t-if="service_orders">
+                                <table class="table table-hover o_portal_my_doc_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order Number</th>
+                                            <th>Equipment</th>
+                                            <th>Service Type</th>
+                                            <th>State</th>
+                                            <th>Scheduled Date</th>
+                                            <th class="text-right">Total</th>
+                                            <th class="text-center"/>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="service_orders" t-as="order">
+                                            <td>
+                                                <a t-attf-href="/my/service-order/#{order.id}?access_token=#{order.portal_token}">
+                                                    <t t-esc="order.name"/>
+                                                </a>
+                                            </td>
+                                            <td><t t-esc="order.equipment_id.name or ''"/></td>
+                                            <td><t t-esc="order.service_type_id.name or ''"/></td>
+                                            <td>
+                                                <span t-attf-class="label label-#{'success' if order.state == 'done' else 'warning' if order.state == 'in_progress' else 'info'}">
+                                                    <t t-esc="order.state"/>
+                                                </span>
+                                            </td>
+                                            <td><t t-esc="order.scheduled_date and order.scheduled_date.strftime('%Y-%m-%d') or ''"/></td>
+                                            <td class="text-right">
+                                                <span t-field="order.total_amount" t-field-options='{"widget": "monetary", "display_currency": "order.currency_id"}'/>
+                                            </td>
+                                            <td class="text-center">
+                                                <a t-attf-href="/my/service-order/#{order.id}?access_token=#{order.portal_token}" class="btn btn-sm btn-default">
+                                                    <i class="fa fa-eye"/> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div t-if="pager" class="o_portal_pager">
+                                    <t t-call="portal.pager"/>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <p class="text-center text-muted">
+                                    You don't have any service orders.
+                                </p>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+        
+        <!-- Portal Service Order Detail Template -->
+        <template id="portal_service_order_detail" name="Service Order Detail">
+            <t t-call="portal.portal_layout">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+                
+                <div class="o_portal_my_details">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                Service Order <t t-esc="service_order.name"/>
+                                <span t-attf-class="label label-#{'success' if service_order.state == 'done' else 'warning' if service_order.state == 'in_progress' else 'info'} pull-right">
+                                    <t t-esc="service_order.state"/>
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row mb32">
+                                <div class="col-md-6">
+                                    <strong>Equipment:</strong>
+                                    <p t-field="service_order.equipment_id.name"/>
+                                    <p t-field="service_order.equipment_id.serial_number"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Service Type:</strong>
+                                    <p t-field="service_order.service_type_id.name"/>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb32">
+                                <div class="col-md-6">
+                                    <strong>Technician:</strong>
+                                    <p t-field="service_order.assigned_technician_id.name"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Scheduled Date:</strong>
+                                    <p t-field="service_order.scheduled_date"/>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb32">
+                                <div class="col-md-12">
+                                    <strong>Reported Fault:</strong>
+                                    <p t-field="service_order.reported_fault"/>
+                                </div>
+                            </div>
+                            
+                            <div t-if="service_order.diagnosis" class="row mb32">
+                                <div class="col-md-12">
+                                    <strong>Diagnosis:</strong>
+                                    <p t-field="service_order.diagnosis"/>
+                                </div>
+                            </div>
+                            
+                            <div t-if="service_order.work_performed" class="row mb32">
+                                <div class="col-md-12">
+                                    <strong>Work Performed:</strong>
+                                    <p t-field="service_order.work_performed"/>
+                                </div>
+                            </div>
+                            
+                            <div t-if="service_order.state == 'done' and not service_order.customer_satisfaction" class="row mb32">
+                                <div class="col-md-12">
+                                    <form t-attf-action="/my/service-order/rate" method="POST" class="form-horizontal">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="order_id" t-att-value="service_order.id"/>
+                                        <input type="hidden" name="access_token" t-att-value="token"/>
+                                        
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label">Rate this service:</label>
+                                            <div class="col-md-9">
+                                                <select name="customer_satisfaction" class="form-control">
+                                                    <option value="">Please select a rating</option>
+                                                    <option value="very_poor">Very Poor</option>
+                                                    <option value="poor">Poor</option>
+                                                    <option value="average">Average</option>
+                                                    <option value="good">Good</option>
+                                                    <option value="very_good">Very Good</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <div class="col-md-offset-3 col-md-9">
+                                                <button type="submit" class="btn btn-primary">Submit Rating</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            
+                            <div t-if="service_order.customer_satisfaction" class="row mb32">
+                                <div class="col-md-12">
+                                    <strong>Your Rating:</strong>
+                                    <p t-field="service_order.customer_satisfaction"/>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb32">
+                                <div class="col-md-12">
+                                    <a t-attf-href="/my/service-orders" class="btn btn-default">
+                                        <i class="fa fa-arrow-left"/> Back to Service Orders
+                                    </a>
+                                    <a t-attf-href="/my/service-order/#{service_order.id}?access_token=#{service_order.portal_token}&amp;download_pdf=true" class="btn btn-primary pull-right">
+                                        <i class="fa fa-download"/> Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

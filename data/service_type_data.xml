@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Preventive Maintenance -->
+        <record id="service_type_maintenance" model="inmoser.service.type">
+            <field name="name">Preventive Maintenance</field>
+            <field name="code">MAINT</field>
+            <field name="description">Regular preventive maintenance service performed on a scheduled basis to keep equipment in optimal working condition and prevent unexpected failures.</field>
+            <field name="base_price">50.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">2.0</field>
+            <field name="requires_parts">True</field>
+            <field name="default_priority">normal</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Equipment Repair -->
+        <record id="service_type_repair" model="inmoser.service.type">
+            <field name="name">Equipment Repair</field>
+            <field name="code">REPAIR</field>
+            <field name="description">Comprehensive diagnostic and repair service for equipment that is malfunctioning or has completely failed.</field>
+            <field name="base_price">80.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">3.0</field>
+            <field name="requires_parts">True</field>
+            <field name="default_priority">normal</field>
+            <field name="color">2</field>
+            <field name="sequence">20</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Equipment Installation -->
+        <record id="service_type_installation" model="inmoser.service.type">
+            <field name="name">Equipment Installation</field>
+            <field name="code">INST</field>
+            <field name="description">Professional installation service for new equipment or system upgrades. Includes site preparation, equipment mounting, and configuration.</field>
+            <field name="base_price">100.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">4.0</field>
+            <field name="requires_parts">True</field>
+            <field name="default_priority">normal</field>
+            <field name="color">3</field>
+            <field name="sequence">30</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Diagnostic Service -->
+        <record id="service_type_diagnosis" model="inmoser.service.type">
+            <field name="name">Diagnostic Service</field>
+            <field name="code">DIAG</field>
+            <field name="description">Thorough diagnostic service to identify equipment problems without performing repairs.</field>
+            <field name="base_price">40.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">1.0</field>
+            <field name="requires_parts">False</field>
+            <field name="default_priority">normal</field>
+            <field name="color">4</field>
+            <field name="sequence">40</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Emergency Service -->
+        <record id="service_type_emergency" model="inmoser.service.type">
+            <field name="name">Emergency Service</field>
+            <field name="code">EMERG</field>
+            <field name="description">Emergency response service for critical equipment failures requiring immediate attention.</field>
+            <field name="base_price">150.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">3.0</field>
+            <field name="requires_parts">True</field>
+            <field name="default_priority">urgent</field>
+            <field name="color">6</field>
+            <field name="sequence">60</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Technical Consultation -->
+        <record id="service_type_consultation" model="inmoser.service.type">
+            <field name="name">Technical Consultation</field>
+            <field name="code">CONS</field>
+            <field name="description">Professional technical consultation and advisory service for equipment planning and optimization.</field>
+            <field name="base_price">45.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">1.5</field>
+            <field name="requires_parts">False</field>
+            <field name="default_priority">normal</field>
+            <field name="color">7</field>
+            <field name="sequence">70</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- User Training Service -->
+        <record id="service_type_training" model="inmoser.service.type">
+            <field name="name">User Training Service</field>
+            <field name="code">TRAIN</field>
+            <field name="description">Comprehensive training service for equipment users and operators.</field>
+            <field name="base_price">55.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">2.0</field>
+            <field name="requires_parts">False</field>
+            <field name="default_priority">normal</field>
+            <field name="color">8</field>
+            <field name="sequence">80</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Cleaning and Basic Maintenance -->
+        <record id="service_type_cleanup" model="inmoser.service.type">
+            <field name="name">Cleaning and Basic Maintenance</field>
+            <field name="code">CLEAN</field>
+            <field name="description">Professional cleaning and basic maintenance service to keep equipment in good condition.</field>
+            <field name="base_price">35.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">1.5</field>
+            <field name="requires_parts">False</field>
+            <field name="default_priority">low</field>
+            <field name="color">9</field>
+            <field name="sequence">90</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Warranty Service -->
+        <record id="service_type_warranty" model="inmoser.service.type">
+            <field name="name">Warranty Service</field>
+            <field name="code">WARRANTY</field>
+            <field name="description">Service performed under manufacturer warranty coverage.</field>
+            <field name="base_price">0.00</field>
+            <field name="hourly_rate">0.0</field>
+            <field name="estimated_duration">3.0</field>
+            <field name="requires_parts">True</field>
+            <field name="default_priority">normal</field>
+            <field name="color">10</field>
+            <field name="sequence">100</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+    </data>
+</odoo>

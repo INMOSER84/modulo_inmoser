@@ -1,0 +1,90 @@
+/* Service Order Custom CSS */
+
+.service_order_priority_low {
+    color: #875A7B;
+}
+
+.service_order_priority_normal {
+    color: #0D6EFD;
+}
+
+.service_order_priority_high {
+    color: #FFA500;
+}
+
+.service_order_priority_urgent {
+    color: #DC3545;
+}
+
+.service_order_state_draft {
+    color: #6c757d;
+}
+
+.service_order_state_confirmed {
+    color: #0D6EFD;
+}
+
+.service_order_state_assigned {
+    color: #6610f2;
+}
+
+.service_order_state_in_progress {
+    color: #fd7e14;
+}
+
+.service_order_state_done {
+    color: #198754;
+}
+
+.service_order_state_cancelled {
+    color: #dc3545;
+}
+
+.service_order_kanban .oe_kanban_card {
+    min-height: 200px;
+}
+
+.service_order_kanban .oe_kanban_content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.service_order_kanban .oe_kanban_bottom {
+    margin-top: auto;
+}
+
+.equipment_qr_code {
+    max-width: 150px;
+    max-height: 150px;
+}
+
+.service_order_timeline .timeline-item {
+    padding-left: 30px;
+    position: relative;
+}
+
+.service_order_timeline .timeline-item:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #0D6EFD;
+}
+
+.service_order_timeline .timeline-item:after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 20px;
+    width: 2px;
+    height: calc(100% - 12px);
+    background-color: #e9ecef;
+}
+
+.service_order_timeline .timeline-item:last-child:after {
+    display: none;
+}

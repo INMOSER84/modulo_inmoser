@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Technician Schedule Form View -->
+        <record id="view_technician_schedule_form" model="ir.ui.view">
+            <field name="name">inmoser.technician.schedule.form</field>
+            <field name="model">inmoser.technician.schedule</field>
+            <field name="arch" type="xml">
+                <form string="Technician Schedule">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="technician_id"/>
+                                <field name="service_order_id"/>
+                            </group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Technician Schedule Tree View -->
+        <record id="view_technician_schedule_tree" model="ir.ui.view">
+            <field name="name">inmoser.technician.schedule.tree</field>
+            <field name="model">inmoser.technician.schedule</field>
+            <field name="arch" type="xml">
+                <tree string="Technician Schedule">
+                    <field name="technician_id"/>
+                    <field name="service_order_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Technician Schedule Calendar View -->
+        <record id="view_technician_schedule_calendar" model="ir.ui.view">
+            <field name="name">inmoser.technician.schedule.calendar</field>
+            <field name="model">inmoser.technician.schedule</field>
+            <field name="arch" type="xml">
+                <calendar string="Technician Schedule" date_start="date_start" date_stop="date_end" color="technician_id">
+                    <field name="technician_id"/>
+                    <field name="service_order_id"/>
+                    <field name="state"/>
+                </calendar>
+            </field>
+        </record>
+
+        <!-- Technician Schedule Search View -->
+        <record id="view_technician_schedule_search" model="ir.ui.view">
+            <field name="name">inmoser.technician.schedule.search</field>
+            <field name="model">inmoser.technician.schedule</field>
+            <field name="arch" type="xml">
+                <search string="Search Technician Schedule">
+                    <field name="technician_id"/>
+                    <field name="service_order_id"/>
+                    <filter string="Available" name="available" domain="[('state', '=', 'available')]"/>
+                    <filter string="Busy" name="busy" domain="[('state', '=', 'busy')]"/>
+                    <filter string="Off Duty" name="off_duty" domain="[('state', '=', 'off_duty')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Technician" name="group_technician" context="{'group_by': 'technician_id'}"/>
+                        <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

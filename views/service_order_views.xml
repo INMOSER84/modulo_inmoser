@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Order Form View -->
+        <record id="view_service_order_form" model="ir.ui.view">
+            <field name="name">inmoser.service.order.form</field>
+            <field name="model">inmoser.service.order</field>
+            <field name="arch" type="xml">
+                <form string="Service Order">
+                    <header>
+                        <button name="action_confirm" string="Confirm" type="object" states="draft" class="btn-primary"/>
+                        <button name="action_assign" string="Assign" type="object" states="confirmed" class="btn-primary"/>
+                        <button name="action_start" string="Start" type="object" states="assigned" class="btn-primary"/>
+                        <button name="action_done" string="Done" type="object" states="in_progress" class="btn-primary"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="draft,confirmed,assigned,in_progress"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,assigned,in_progress,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="equipment_id"/>
+                                <field name="service_type_id"/>
+                                <field name="assigned_technician_id" domain="[('is_technician', '=', True)]"/>
+                            </group>
+                            <group>
+                                <field name="priority"/>
+                                <field name="scheduled_date"/>
+                                <field name="start_date" readonly="1"/>
+                                <field name="end_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Details">
+                                <group>
+                                    <field name="reported_fault"/>
+                                    <field name="diagnosis"/>
+                                    <field name="work_performed"/>
+                                </group>
+                            </page>
+                            <page string="Timesheets">
+                                <field name="timesheet_ids">
+                                    <tree editable="bottom">
+                                        <field name="employee_id"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                        <field name="duration"/>
+                                        <field name="description"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Refactions">
+                                <field name="refaction_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="description"/>
+                                        <field name="quantity"/>
+                                        <field name="unit_price"/>
+                                        <field name="total_price" sum="Total"/>
+                                        <field name="used"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Other Info">
+                                <group>
+                                    <field name="duration"/>
+                                    <field name="total_amount"/>
+                                    <field name="customer_satisfaction"/>
+                                    <field name="portal_url" widget="url"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Service Order Tree View -->
+        <record id="view_service_order_tree" model="ir.ui.view">
+            <field name="name">inmoser.service.order.tree</field>
+            <field name="model">inmoser.service.order</field>
+            <field name="arch" type="xml">
+                <tree string="Service Orders">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="equipment_id"/>
+                    <field name="service_type_id"/>
+                    <field name="assigned_technician_id"/>
+                    <field name="scheduled_date"/>
+                    <field name="state"/>
+                    <field name="priority" widget="priority"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Service Order Search View -->
+        <record id="view_service_order_search" model="ir.ui.view">
+            <field name="name">inmoser.service.order.search</field>
+            <field name="model">inmoser.service.order</field>
+            <field name="arch" type="xml">
+                <search string="Search Service Orders">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="equipment_id"/>
+                    <field name="assigned_technician_id"/>
+                    <filter string="My Orders" name="my_orders" domain="[('partner_id', '=', partner_id)]"/>
+                    <filter string="My Technician Orders" name="my_technician_orders" domain="[('assigned_technician_id.user_id', '=', uid)]"/>
+                    <separator/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Assigned" name="assigned" domain="[('state', '=', 'assigned')]"/>
+                    <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                    <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                    <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter string="High Priority" name="high_priority" domain="[('priority', 'in', ['high', 'urgent'])]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Customer" name="group_customer" context="{'group_by': 'partner_id'}"/>
+                        <filter string="Technician" name="group_technician" context="{'group_by': 'assigned_technician_id'}"/>
+                        <filter string="Service Type" name="group_service_type" context="{'group_by': 'service_type_id'}"/>
+                        <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Service Order Action -->
+        <record id="action_service_orders" model="ir.actions.act_window">
+            <field name="name">Service Orders</field>
+            <field name="res_model">inmoser.service.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first service order!
+                </p>
+                <p>
+                    Service orders track maintenance and repair work for equipment.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>
